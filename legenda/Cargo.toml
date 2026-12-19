@@ -1,0 +1,15 @@
+[package]
+name = "legenda"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Байт в байт как у сида образа runner/images/rust-bevy/seed: другой набор
+# фич пересобирает Bevy с нуля, и этап не укладывается в лимит времени.
+[dependencies]
+bevy = { version = "0.20", default-features = false, features = ["std", "bevy_state", "keyboard"] }
+rand = "0.10"
+rand_chacha = "0.10"
+ron = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "=1.0.154"

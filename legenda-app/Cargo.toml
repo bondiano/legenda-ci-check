@@ -1,0 +1,34 @@
+[package]
+name = "legenda-app"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+
+# Стены, куски LDtk, жители, камера, предметы, диалог, цель, бой, уровень,
+# волки, интерьеры, сохранение, HUD по модели и звук появляются вместе с
+# этапами, где есть их типы: `cargo run -p legenda-app --features stage-28`.
+[features]
+stage-15 = []
+stage-16 = ["stage-15"]
+stage-17 = ["stage-16"]
+stage-18 = ["stage-17"]
+stage-19 = ["stage-18"]
+stage-20 = ["stage-19"]
+stage-21 = ["stage-20"]
+stage-22 = ["stage-21"]
+stage-23 = ["stage-22"]
+stage-24 = ["stage-23"]
+stage-25 = ["stage-24"]
+stage-26 = ["stage-25"]
+stage-27 = ["stage-26"]
+stage-28 = ["stage-27"]
+
+[dependencies]
+bevy = { version = "0.20", features = ["wav"] }
+legenda = { path = "../legenda" }
+
+# Сборка для браузера: `rand` в `legenda` берёт случайность у getrandom, а на
+# wasm32-unknown-unknown ему нужен бэкенд `crypto.getRandomValues`. Фича
+# включается здесь, потому что `Cargo.toml` крейта `legenda` совпадает с сидом.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }

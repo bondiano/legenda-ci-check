@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["legenda", "legenda-app"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.97"
+
+# Bevy в отладочной сборке медленный; зависимости собираем с оптимизацией,
+# а свой код без неё, чтобы он пересобирался быстро.
+[profile.dev.package."*"]
+opt-level = 2

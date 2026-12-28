@@ -1,0 +1,8 @@
+name: disk
+on: { push: { paths: ['.github/workflows/disk.yml'] } }
+permissions: {}
+jobs:
+  disk:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: df -h / /mnt; nproc; free -g | head -2; docker info --format '{{.Driver}} {{.DockerRootDir}}'

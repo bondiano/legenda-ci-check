@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   grade:
-    uses: bondiano/py-graders-ci/.github/workflows/grade.yml@rust-bevy
+    uses: bondiano/py-graders-ci/.github/workflows/grade.yml@v5
     with:
       lang: rust-bevy
       craft: legenda
